@@ -1,6 +1,6 @@
 // padala.law — subjects by semester.
 // Subject fields: id, name, paper, emoji, topics[{n,t,s}]
-//   optional : label when the paper is one of two alternatives (both are hosted)
+//   optional : short elective label shown in the player (e.g. "Optional I")
 //   en       : true when English episodes exist / are planned as audio/<id>/story-NN-en.m4a
 //   notes    : true when notes/<id>.js exists (built by sem5-pipeline/build/notes_html.js)
 const SEMESTERS = [
@@ -86,43 +86,14 @@ const SEMESTERS = [
   },
   {
     id: "sem5", name: "Semester V", short: "Sem V",
+    // AKNU 3-year LL.B Sem V (official syllabus): XXI CPC, XXII Crimes II (BNSS),
+    // XXIII Evidence, XXIV Insurance (Optional I), XXV Media & RTI (Optional II).
+    // Banking (id banking) and International Human Rights (id ihr) are not in that
+    // syllabus. Their audio, notes and share pages stay in the repo; they are omitted
+    // here so the player does not list them. Subject ids below are unchanged.
     subjects: [
       {
-        id: "evidence", name: "Law of Evidence", paper: "Paper XXVII", emoji: "\u{1F50D}", en: true, notes: true,
-        topics: [
-          {n:"01", t:"The Poisoned Bride", s:"Sharad Birdhichand Sarda — Facts, facts in issue, relevant facts, presumptions (Sec 3, 4 / BSA 2)"},
-          {n:"02", t:"Words in the Heat of the Moment", s:"Res Gestae & Conspiracy — Res gestae Sec 6-8 (Gentela Vijayavardhan Rao — bus burning, statements hours later not res gestae)"},
-          {n:"03", t:"I Was With Him When He Died", s:"Admissions & Confessions — Pakala Narayana Swami definition of confession"},
-          {n:"04", t:"The Tip of the Iceberg", s:"Pulukuri Kottaya & Section 27 — Sec 27 five conditions"},
-          {n:"05", t:"The Last Words", s:"Dying Declarations — Sec 32(1)"},
-          {n:"06", t:"The Handwriting Man & the Electronic Examiner", s:"Expert Evidence — Sec 45 expert opinion"},
-          {n:"07", t:"The Terrorists Threatened Me", s:"Hearsay & the Best Evidence Rule — Subramaniam v Public Prosecutor"},
-          {n:"08", t:"The Six-Year Courtroom Drama", s:"Section 65B — Anvar P.V. v Basheer (2014)"},
-          {n:"09", t:"Who May Speak", s:"Witnesses & Privileges — Sec 118 competency"},
-          {n:"10", t:"The Witness Who Turned", s:"Best Bakery & Examination of Witnesses — Zahira Sheikh retrial"},
-          {n:"11", t:"The Golden Thread & the Kitchen Fire", s:"Burden of Proof & Presumptions — Woolmington"},
-          {n:"12", t:"The Sugar Mill's Promise", s:"Estoppel & the New Sakshya Adhiniyam — Sec 115 essentials and kinds"}
-        ]
-      },
-  {
-    id: "crpc", name: "Law of Crimes II (CrPC)", paper: "Paper XXVI", emoji: "👮", en: true, notes: true,
-    topics: [
-      {n:"01", t:"The FIR That Could Not Be Refused", s:"Lalita Kumari — criminal justice systems, Arts 14/20/21/22, features of the Code, definitions, FIR Sec 154-157"},
-      {n:"02", t:"Eleven Rules in the Lock-up", s:"D.K. Basu & Arnesh Kumar — arrest Sec 41-60, 70-80, rights of the arrested, preventive powers 149-153"},
-      {n:"03", t:"The Right to Stay Silent", s:"Nandini Satpathy — Sec 160-162 statements, 164 confessions, 167 remand, 172-176 diary, report, inquest"},
-      {n:"04", t:"The Midnight Search", s:"Pooran Mal — search and seizure Sec 91-103, 165-166B, proclamation and attachment 82-89"},
-      {n:"05", t:"The Chief Minister's Complaint", s:"Bhajan Lal — jurisdiction 177-189, cognizance 190-194, bars 195-199, complaints 200-210, Sec 482"},
-      {n:"06", t:"Bail, Not Jail", s:"Gurbaksh Singh Sibbia — bail Sec 436-450, anticipatory bail 438, undertrials 436A"},
-      {n:"07", t:"Shah Bano's Twenty-Five Rupees", s:"Shah Bano — maintenance Sec 125-128 and the 1986 Act, security 106-124, unlawful assembly, Sec 133-144, 145-148"},
-      {n:"08", t:"The Last Jury", s:"Nanavati — fair trial, charge 211-224, sessions, warrant, summons and summary trials, plea bargaining"},
-      {n:"09", t:"Tried Twice?", s:"Maqbool Hussain — Sec 300 double jeopardy, compounding 320, withdrawal 321, pardon 306-308, unsound mind, limitation 467-473, irregularities"},
-      {n:"10", t:"Rarest of the Rare", s:"Bachan Singh — judgment 353-365, death confirmation 366-371, appeals 372-394, revision 395-405, transfer, execution and remission 413-435"},
-      {n:"11", t:"The Boy Who Was Not Tried as a Man", s:"Nirbhaya juvenile & Pratap Singh — juvenile justice history, IPC 82-83, JJ Acts 1986, 2000, 2015"},
-      {n:"12", t:"A Second Chance", s:"Ramji Missar — Probation of Offenders Act 1958, Sec 360-361, parole, Malimath Committee, 2005/2008 amendments, BNSS"}
-    ]
-  },
-  {
-    id: "cpc", name: "Civil Procedure Code & Limitation", paper: "Paper XXV", emoji: "⚖️", en: true, notes: true,
+    id: "cpc", name: "Civil Procedure Code & Limitation", paper: "Paper XXI", emoji: "⚖️", en: true, notes: true,
     topics: [
       {n:"01", t:"The Handmaid of Justice", s:"Sangram Singh — nature and history of civil procedure, features of the Code, definitions, jurisdiction Sec 9"},
       {n:"02", t:"The Carrier Who Chose the Court", s:"Patel Roadways — parties Order I, frame of suit Order II, place of suing Sec 15-21, summons Order V, discovery Order XI"},
@@ -138,25 +109,42 @@ const SEMESTERS = [
       {n:"12", t:"Settling Outside the Court", s:"Afcons Infrastructure — the 1976, 1999, 2002 and 2015 amendments, Sec 89 ADR, summary suits Order XXXVII, Mediation Act 2023, e-courts"}
     ]
   },
-{
-    id: "banking", name: "Banking Law & Negotiable Instruments", paper: "Paper XXVIII", emoji: "🏦", optional: "Optional II (alternative: Insurance)", en: true, notes: true,
+      {
+    id: "crpc", name: "Law of Crimes II (BNSS)", paper: "Paper XXII", emoji: "👮", en: true, notes: true,
     topics: [
-      {n:"01", t:"The Banker Is Not a Trustee", s:"Foley v Hill — what banking is, who is a customer, debtor-creditor and the special relationships, duties and rights"},
-      {n:"02", t:"The Minor Who Signed", s:"Mohori Bibee — opening accounts, KYC, kinds of accounts, joint accounts, and the special customers"},
-      {n:"03", t:"The Fixed Deposit and the Time-Barred Loan", s:"PNB v Surendra Prasad Sinha — pass book, overdraft, drafts, appropriation and Clayton's case, set-off, safe custody, garnishee orders"},
-      {n:"04", t:"The Banker's Lien on the Fixed Deposit", s:"Syndicate Bank v Vijay Kumar — lien, pledge, guarantee, documents of title, letters of credit and bank guarantees"},
-      {n:"05", t:"Paper That Passes Like Money", s:"Kundan Lal Rallaram — the NI Act, negotiability vs assignability, note, bill and cheque, analogous instruments, presumptions, holder in due course"},
-      {n:"06", t:"Not Negotiable", s:"Great Western Railway v London and County Bank — kinds of cheques, crossing, endorsements, payment in due course, marking, refusal of payment"},
-      {n:"07", t:"The Forged Cheque", s:"Canara Bank v Canara Sales Corporation — liabilities of parties, forgery and alteration, paying banker's and collecting banker's protection"},
-      {n:"08", t:"Cheque Bounce", s:"Dashrath Rupsingh Rathod — Sec 138 to 148: offence, presumption, notice, jurisdiction, companies, trial, compounding, appeal"},
-      {n:"09", t:"The Bank That Was Frozen", s:"Yes Bank moratorium — Banking Regulation Act: licensing, reserves, advances, RBI and Government powers, moratorium and schemes"},
-      {n:"10", t:"The Bank of Banks", s:"Demonetisation case — RBI Act: constitution, currency, banker to Government, bankers' bank, monetary policy, NBFCs, promotional role"},
-      {n:"11", t:"The Day the Banks Became the People's", s:"R.C. Cooper — nationalisation 1955-1980, effects, liberalisation and globalisation, recovery laws, NPAs"},
-      {n:"12", t:"Banking Without the Bank", s:"Cosmos Bank heist — e-banking, IT Act, PSS Act, RBI guidelines, KYC, Ombudsman, fintech, e-rupee; offshore banking, IFSC, NRI accounts, FEMA"}
+      {n:"01", t:"The FIR That Could Not Be Refused", s:"Lalita Kumari — criminal justice systems, Arts 14/20/21/22, features of the Code, definitions, FIR Sec 154-157"},
+      {n:"02", t:"Eleven Rules in the Lock-up", s:"D.K. Basu & Arnesh Kumar — arrest Sec 41-60, 70-80, rights of the arrested, preventive powers 149-153"},
+      {n:"03", t:"The Right to Stay Silent", s:"Nandini Satpathy — Sec 160-162 statements, 164 confessions, 167 remand, 172-176 diary, report, inquest"},
+      {n:"04", t:"The Midnight Search", s:"Pooran Mal — search and seizure Sec 91-103, 165-166B, proclamation and attachment 82-89"},
+      {n:"05", t:"The Chief Minister's Complaint", s:"Bhajan Lal — jurisdiction 177-189, cognizance 190-194, bars 195-199, complaints 200-210, Sec 482"},
+      {n:"06", t:"Bail, Not Jail", s:"Gurbaksh Singh Sibbia — bail Sec 436-450, anticipatory bail 438, undertrials 436A"},
+      {n:"07", t:"Shah Bano's Twenty-Five Rupees", s:"Shah Bano — maintenance Sec 125-128 and the 1986 Act, security 106-124, unlawful assembly, Sec 133-144, 145-148"},
+      {n:"08", t:"The Last Jury", s:"Nanavati — fair trial, charge 211-224, sessions, warrant, summons and summary trials, plea bargaining"},
+      {n:"09", t:"Tried Twice?", s:"Maqbool Hussain — Sec 300 double jeopardy, compounding 320, withdrawal 321, pardon 306-308, unsound mind, limitation 467-473, irregularities"},
+      {n:"10", t:"Rarest of the Rare", s:"Bachan Singh — judgment 353-365, death confirmation 366-371, appeals 372-394, revision 395-405, transfer, execution and remission 413-435"},
+      {n:"11", t:"The Boy Who Was Not Tried as a Man", s:"Nirbhaya juvenile & Pratap Singh — juvenile justice history, IPC 82-83, JJ Acts 1986, 2000, 2015"},
+      {n:"12", t:"A Second Chance", s:"Ramji Missar — Probation of Offenders Act 1958, Sec 360-361, parole, Malimath Committee, 2005/2008 amendments, BNSS"}
     ]
   },
+      {
+        id: "evidence", name: "Law of Evidence", paper: "Paper XXIII", emoji: "\u{1F50D}", en: true, notes: true,
+        topics: [
+          {n:"01", t:"The Poisoned Bride", s:"Sharad Birdhichand Sarda — Facts, facts in issue, relevant facts, presumptions (Sec 3, 4 / BSA 2)"},
+          {n:"02", t:"Words in the Heat of the Moment", s:"Res Gestae & Conspiracy — Res gestae Sec 6-8 (Gentela Vijayavardhan Rao — bus burning, statements hours later not res gestae)"},
+          {n:"03", t:"I Was With Him When He Died", s:"Admissions & Confessions — Pakala Narayana Swami definition of confession"},
+          {n:"04", t:"The Tip of the Iceberg", s:"Pulukuri Kottaya & Section 27 — Sec 27 five conditions"},
+          {n:"05", t:"The Last Words", s:"Dying Declarations — Sec 32(1)"},
+          {n:"06", t:"The Handwriting Man & the Electronic Examiner", s:"Expert Evidence — Sec 45 expert opinion"},
+          {n:"07", t:"The Terrorists Threatened Me", s:"Hearsay & the Best Evidence Rule — Subramaniam v Public Prosecutor"},
+          {n:"08", t:"The Six-Year Courtroom Drama", s:"Section 65B — Anvar P.V. v Basheer (2014)"},
+          {n:"09", t:"Who May Speak", s:"Witnesses & Privileges — Sec 118 competency"},
+          {n:"10", t:"The Witness Who Turned", s:"Best Bakery & Examination of Witnesses — Zahira Sheikh retrial"},
+          {n:"11", t:"The Golden Thread & the Kitchen Fire", s:"Burden of Proof & Presumptions — Woolmington"},
+          {n:"12", t:"The Sugar Mill's Promise", s:"Estoppel & the New Sakshya Adhiniyam — Sec 115 essentials and kinds"}
+        ]
+      },
 {
-    id: "insurance", name: "Law of Insurance", paper: "Paper XXVIII", emoji: "🛡️", optional: "Optional II (alternative: Banking)", en: true, notes: true,
+    id: "insurance", name: "Law of Insurance", paper: "Paper XXIV", emoji: "🛡️", optional: "Optional I", en: true, notes: true,
     topics: [
       {n:"01", t:"The Proposal That Was Never Accepted", s:"LIC v Raja Vasireddy — what insurance is, its subject matter and principles, how the contract is formed, and the history in England and India"},
       {n:"02", t:"The Fort and the Frenchman", s:"Carter v Boehm — utmost good faith and Sec 45, warranties, indemnity, wager, conditional contracts, classification and construction of policies"},
@@ -173,7 +161,7 @@ const SEMESTERS = [
     ]
   },
 {
-    id: "media", name: "Media Law & Right to Information", paper: "Paper XXIX", emoji: "📰", optional: "Optional III (alternative: International Human Rights)", en: true, notes: true,
+    id: "media", name: "Media Law & Right to Information", paper: "Paper XXV", emoji: "📰", optional: "Optional II", en: true, notes: true,
     topics: [
       {n:"01", t:"Ten Pages", s:"Bennett Coleman — what mass media are, who owns the press, films, radio and television, and why visual media are treated differently"},
       {n:"02", t:"The Price of a Page", s:"Sakal Papers — Art 19(1)(a) and the freedom of the press, Art 19(2), the four newspaper cases, price-page, newsprint, pre-censorship and advertising"},
@@ -189,23 +177,6 @@ const SEMESTERS = [
       {n:"12", t:"Two Girls and a Facebook Post", s:"Shreya Singhal and Anuradha Bhasin — the IT Act, the IT Rules 2021, internet shutdowns, the DPDP Act and the regulation of digital media"}
     ]
   },
-{
-    id: "ihr", name: "International Human Rights", paper: "Paper XXIX", emoji: "🕊️", optional: "Optional III (alternative: Media Law)", en: true, notes: true,
-    topics: [
-      {n:"01", t:"Judgment at Nuremberg", s:"The Nuremberg trial — what human rights mean, the jurisprudential theories, and the evolution from Magna Carta to 1948"},
-      {n:"02", t:"Rwanda, 1994", s:"The Rwandan genocide — the three generations of rights, sovereignty versus human rights, and the United Nations' Charter and organs"},
-      {n:"03", t:"All Human Beings", s:"Hansa Mehta and the drafting of the Universal Declaration — its contents, legal status, and the Tehran and Vienna conferences"},
-      {n:"04", t:"The Two Covenants", s:"Toonen v Australia — the ICCPR and the ICESCR, their machinery and Optional Protocols, and India's ratification, reservations and case law"},
-      {n:"05", t:"Death Row and the Strasbourg Court", s:"Soering v UK — the European Convention and Court, the Social Charter, and the European Union's Charter and Court of Justice"},
-      {n:"06", t:"The Disappeared", s:"Velásquez Rodríguez — the Inter-American system, the African Charter and Court, the Arab and ASEAN instruments, and a comparison"},
-      {n:"07", t:"The Forgotten Prisoners", s:"Peter Benenson and Amnesty — the UN Commission and Council, OHCHR, treaty bodies, ILO, UNICEF, the NGOs and the ICRC"},
-      {n:"08", t:"Bhanwari Devi", s:"Vishaka — CEDAW and the rights of women, the 1959 Declaration and the Convention on the Rights of the Child, and India's law"},
-      {n:"09", t:"The Mountain of the Dongria", s:"Niyamgiri — indigenous peoples, refugees, and the other vulnerable groups in international and Indian law"},
-      {n:"10", t:"A Memory of Solferino", s:"Henry Dunant — international humanitarian law: principles, the Geneva Conventions, prisoners of war, civilians, common Article 3, women, and India"},
-      {n:"11", t:"The Man in Pakistani Custody", s:"Kulbhushan Jadhav — enforcement through the ICJ, the ad hoc tribunals, the International Criminal Court and the European courts"},
-      {n:"12", t:"Hanuffa Khatoon at Howrah Station", s:"Chandrima Das — the constitutional mechanism for international human rights in India and the Protection of Human Rights Act 1993"}
-    ]
-  }
     ]
   }
 ];

@@ -14,10 +14,13 @@ Legal terms, case names, acts and section numbers are kept in English.
 | IV | XVIII | Principles of Taxation Law | 10 | Telugu | — |
 | IV | XIX | IPR Litigation | 10 | Telugu | — |
 | IV | XX | Land Laws | 10 | Telugu | — |
-| V | XXVII | Law of Evidence | 12 | coming | ✓ |
+| V | XXI | Civil Procedure Code & Limitation | 12 | Telugu (+ some English) | ✓ |
+| V | XXII | Law of Crimes II (BNSS) | 12 | Telugu (+ some English) | ✓ |
+| V | XXIII | Law of Evidence | 12 | Telugu + English | ✓ |
+| V | XXIV | Law of Insurance (Optional I) | 12 | Telugu (+ some English) | ✓ |
+| V | XXV | Media Law & Right to Information (Optional II) | 12 | Telugu (+ some English) | ✓ |
 
-Semester V subjects still to come: CPC & Limitation, CrPC (Crimes-II), Banking, Insurance, Media Law & RTI, International Human Rights.
-Both optional papers are hosted; study the one your college chose.
+Semester V lists only the five papers in the current AKNU syllabus. Banking Law and International Human Rights audio and notes remain in the repo (`banking`, `ihr`) but are not shown in the player.
 
 Each episode tells a real case as a story, then explains the law behind it with
 exact sections, and ends with an exam-revision recap.
@@ -34,7 +37,7 @@ notes/<id>.js                  study notes per episode (📝 button), built by s
 sem5-pipeline/                 Semester V content sources, NotebookLM prompts, overnight runbooks
 ```
 
-Subject ids: `pil`, `labour`, `tax`, `ipr`, `land`, `evidence` (more in `data.js`).
+Subject ids: `pil`, `labour`, `tax`, `ipr`, `land`, `cpc`, `crpc`, `evidence`, `insurance`, `media` (see `data.js`). `banking` and `ihr` files are kept but not listed.
 
 The player probes `audio/<id>/story-01.m4a` once per subject; if it is missing the cards say
 "audio coming soon" and open the notes instead. No code change is needed when audio lands.

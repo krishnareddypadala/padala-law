@@ -1,5 +1,5 @@
   {
-    id: "insurance", name: "Law of Insurance", paper: "Paper XXVIII", emoji: "🛡️", optional: "Optional II (alternative: Banking)", en: true, notes: true,
+    id: "insurance", name: "Law of Insurance", paper: "Paper XXIV", emoji: "🛡️", optional: "Optional I", en: true, notes: true,
     topics: [
       {n:"01", t:"The Proposal That Was Never Accepted", s:"LIC v Raja Vasireddy — what insurance is, its subject matter and principles, how the contract is formed, and the history in England and India"},
       {n:"02", t:"The Fort and the Frenchman", s:"Carter v Boehm — utmost good faith and Sec 45, warranties, indemnity, wager, conditional contracts, classification and construction of policies"},

@@ -1,5 +1,5 @@
   {
-    id: "crpc", name: "Law of Crimes II (CrPC)", paper: "Paper XXVI", emoji: "👮", en: true, notes: true,
+    id: "crpc", name: "Law of Crimes II (BNSS)", paper: "Paper XXII", emoji: "👮", en: true, notes: true,
     topics: [
       {n:"01", t:"The FIR That Could Not Be Refused", s:"Lalita Kumari — criminal justice systems, Arts 14/20/21/22, features of the Code, definitions, FIR Sec 154-157"},
       {n:"02", t:"Eleven Rules in the Lock-up", s:"D.K. Basu & Arnesh Kumar — arrest Sec 41-60, 70-80, rights of the arrested, preventive powers 149-153"},
