@@ -16,5 +16,6 @@
 Site convention (from the existing Sem IV player): Telugu audio = `story-NN.m4a` (plays in the player),
 English = `story-NN-en.m4a` (download; player toggle added later), infographic = `img/<subject>/story-NN.jpg`.
 
-Subjects: evidence · crpc · cpc · banking · insurance · media · ihr
+Content subjects: evidence · crpc · cpc · banking · insurance · media · ihr
+The player lists only the current AKNU syllabus (see `data.js`): cpc XXI, crpc XXII (display name BNSS), evidence XXIII, insurance XXIV (Optional I), media XXV (Optional II). `banking` and `ihr` stay in this pipeline and on disk; they are not listed on the site.
 Status: **evidence** ready (12 episodes, notes live on the site, audio pending). Others follow in Sessions B–C.

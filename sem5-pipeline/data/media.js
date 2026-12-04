@@ -1,5 +1,5 @@
   {
-    id: "media", name: "Media Law & Right to Information", paper: "Paper XXIX", emoji: "📰", optional: "Optional III (alternative: International Human Rights)", en: true, notes: true,
+    id: "media", name: "Media Law & Right to Information", paper: "Paper XXV", emoji: "📰", optional: "Optional II", en: true, notes: true,
     topics: [
       {n:"01", t:"Ten Pages", s:"Bennett Coleman — what mass media are, who owns the press, films, radio and television, and why visual media are treated differently"},
       {n:"02", t:"The Price of a Page", s:"Sakal Papers — Art 19(1)(a) and the freedom of the press, Art 19(2), the four newspaper cases, price-page, newsprint, pre-censorship and advertising"},

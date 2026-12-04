@@ -1,5 +1,5 @@
   {
-    id: "cpc", name: "Civil Procedure Code & Limitation", paper: "Paper XXV", emoji: "⚖️", en: true, notes: true,
+    id: "cpc", name: "Civil Procedure Code & Limitation", paper: "Paper XXI", emoji: "⚖️", en: true, notes: true,
     topics: [
       {n:"01", t:"The Handmaid of Justice", s:"Sangram Singh — nature and history of civil procedure, features of the Code, definitions, jurisdiction Sec 9"},
       {n:"02", t:"The Carrier Who Chose the Court", s:"Patel Roadways — parties Order I, frame of suit Order II, place of suing Sec 15-21, summons Order V, discovery Order XI"},
